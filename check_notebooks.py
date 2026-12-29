@@ -26,6 +26,24 @@ assert np.isclose(one_sided_amplitude((-1.)**np.arange(100), 100)[1][-1], 1)
 """
 
 
+# The two measured examples are embedded. The full recording is optional.
+MOUSE_CHECKS = """
+assert example_counts.shape == (2, 31)
+assert np.array_equal(example_counts.sum(axis=1), [33, 33])
+assert round(vector_angle(*example_counts), 2) == 89.42
+assert round(circular_distance(*example_angles), 2) == 172.76
+assert mouse_ready == mouse_tuned == mouse_projected == mouse_decoded
+if mouse_ready:
+    assert mouse_counts.shape == (7835, 31)
+    assert (mouse_train.sum(), mouse_test.sum()) == (5036, 2238)
+    assert mouse_edges[mouse_cut] + 2 <= mouse_edges[np.flatnonzero(mouse_hold)[0]]
+    assert np.array_equal(mouse_counts[mouse_ab], example_counts)
+    assert round(mouse_obs, 2) == .95
+    assert np.allclose(mouse_values, [88.7, 73.5, 57.0, 21.3, 12.0], atol=.051)
+    assert np.isclose(losses[-1], mouse_values[-1])
+    assert test_t.sum() == 1915 and np.isclose(online[0], offline[0])
+"""
+
 def check(path):
     notebook = nbformat.read(path, as_version=4)
     nbformat.validate(notebook)
@@ -34,7 +52,8 @@ def check(path):
     for part in range(1, 10):
         assert {f"part-{part}", f"check-{part}"} <= ids
     lessons = {c.id: c.source for c in notebook.cells if c.id.startswith("lab-")}
-    notebook.cells.append(nbformat.v4.new_code_cell(CHECKS))
+    extra = MOUSE_CHECKS if path.name == NOTEBOOKS[0] else ""
+    notebook.cells.append(nbformat.v4.new_code_cell(CHECKS + extra))
     NotebookClient(
         notebook, kernel_name="python3", timeout=180, allow_errors=False,
         shutdown_kernel="immediate", resources={"metadata": {"path": str(ROOT)}},
