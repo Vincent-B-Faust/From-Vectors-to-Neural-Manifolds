@@ -82,6 +82,41 @@ if mouse_ready:
     assert np.allclose(tuning_hd[0],mouse_counts[mouse_train].mean(0))
     assert np.allclose(posterior_count(test_spikes,expected_counts,prior_hd),single_hd)
     assert abs(spike_gain(test_spikes,tuning_hd[2][te_bin],tuning_hd[0][te_bin])-1.1589)<.0002
+# Same observational predictions along a fixed-speed path.
+assert np.allclose(*belt_curves(20)[1:])
+assert not np.allclose(*belt_curves(40)[1:])
+if mouse_ready:
+    assert np.isclose(sleep_fraction,.26226451)
+    assert np.allclose(sleep_xy@sleep_xy.T,
+                       (sleep_u[:,-2:]*sleep_e[-2:])@sleep_u[:,-2:].T)
+if field_ready:
+    assert len(trains16)==len(onset)==125 and shown.sum()==100
+    assert np.allclose(ori.reshape(-1,5), [45,45,45,135,np.nan], equal_nan=True)
+    assert not np.any(choose16 & held16) and held16.sum()==40
+    assert rec["unit_id"][unit16]==471 and rec["unit_layer"][unit16]=="VISpm2/3"
+    assert np.allclose([pre16[held16,unit16].mean(),post16[held16,unit16].mean()],[8.125,38.5])
+    assert np.sum(post16[held16,unit16] <= pre16[held16,unit16])==4
+    assert np.array_equal(scores16,[[17,17],[10,19],[17,13]])
+    assert np.isclose(field_hz,1249.998664,atol=.0001)
+    assert resp16.shape==(100,500)
+    assert abs(total16-evoked16-residual16)<1e-8
+    assert np.allclose([total16,evoked16],[275.228,.998],atol=.001)
+    assert np.allclose([gain16(ms) for ms in (-10,0,10)],[.78,.79,.81],atol=.0051)
+    assert np.isclose(frame16[0],5.357875) and (sp16 < frame16[0]).sum()==5
+    assert np.all(np.diff(frame16)>0) and np.all(np.diff(sp16)>0)
+    assert iso16.sum()==12 and len(silent16)==54
+    assert np.isclose(active16.mean(),12.60,atol=.005)
+    assert np.sum(active16>10)==7 and np.sum(silent16>10)==2
+    assert np.sum(cell16-.82*surround16<=0)==321
+    assert len(valve16)==100 and clear16.sum()==76
+    assert np.max(abs(sync_err))<7 and abs(one_point[-1]-valve16[-1])>.19
+    assert np.count_nonzero((first_lick-valve16)[clear16]<1)==73
+    assert np.allclose([fp_change16(X).mean() for X in (fp_trials, author16)],
+                       [1.375,1.379],atol=.0006)
+if ocular_ready:
+    assert stable16.sum()==100 and keep16.sum()==96
+    assert np.array_equal(cm16,[[16,15],[9,7]])
+
 """
 
 def check(path):
@@ -89,14 +124,14 @@ def check(path):
     nbformat.validate(notebook)
     ids = {cell.id for cell in notebook.cells}
     assert len(ids) == len(notebook.cells)
-    for part in range(1, 16 if path.name == NOTEBOOKS[0] else 10):
+    for part in range(1, 17 if path.name == NOTEBOOKS[0] else 10):
         assert {f"part-{part}", f"check-{part}"} <= ids
     assert all(c.metadata.get("id", c.id) == c.id for c in notebook.cells)
     lessons = {c.id: c.source for c in notebook.cells if c.id.startswith("lab-")}
     extra = MOUSE_CHECKS if path.name == NOTEBOOKS[0] else ""
     if extra:
         assert (ROOT / "assets" / "eeg-eye-o1.csv.gz").is_file()
-        extra += "\nassert eeg_ready"
+        extra += "\nassert eeg_ready and field_ready and ocular_ready"
     notebook.cells.append(nbformat.v4.new_code_cell(CHECKS + extra))
     NotebookClient(
         notebook, kernel_name="python3", timeout=180, allow_errors=False,

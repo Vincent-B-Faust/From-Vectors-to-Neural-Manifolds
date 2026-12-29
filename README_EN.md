@@ -16,12 +16,15 @@ Each heat map column covers 250 ms and becomes a dot on the right. Heading suppl
 - **Signal processing** · Run 0 → 3 → 4 → 5 → 9.
 - **Classroom demonstration** · Run 0 → 7 → 8. Change the call to `simulate_hd(amplitude=2)`. Predict what will happen to both the ring and angular error, then rerun parts 7 and 8.
 
-The English notebook follows the nine simulations below. The [Chinese lecture](20260121从向量到神经流形讲义.ipynb) has 15 parts and 21 interactive figures. Why does a cosine coefficient of 0.4 vanish when the recording starts a little later? Change the starting time in part 3. The same question about the position of the origin comes back at the end of the course, when you try to align two neural rings.
+The English notebook follows the nine simulations below. The [Chinese lecture](20260121从向量到神经流形讲义.ipynb) has 16 parts and 29 interactive figures. Why does a cosine coefficient of 0.4 vanish when the recording starts a little later? Change the starting time in part 3. The same question about the position of the origin comes back at the end of the course, when you try to align two neural rings.
 
-The Chinese notebook includes saved results for two public recordings. Downloads are off by default. In part 0, select the relevant options before running the notebook from the top.
+What changes when you start with the animal’s behaviour, or with activity during sleep? The Chinese notebook explores both the outside-in and inside-out views through head direction, time cells, decoding and feedback. A treadmill demonstration asks when a response at two seconds can also be described as a response at forty centimetres.
+
+The Chinese notebook includes saved results from public recordings. Downloads are off by default. In part 0, select the relevant options before running the notebook from the top.
 
 - **Parts 4–6** · `DOWNLOAD_EEG` loads [EEG Eye State, Roesler (2013)](https://doi.org/10.24432/C57G7J). The [bundled extract](assets/eeg-eye-o1.csv.gz) keeps the O1 channel and eye-state labels for all 14,980 samples in order, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). A local clone can use it offline.
 - **Parts 8–15** · `DOWNLOAD_MOUSE` retrieves [Mouse32-140822.nwb](https://osf.io/jb2gd/) from the [dataset](https://doi.org/10.6080/K0G15XS1) of [Peyrache et al. (2015)](https://doi.org/10.1038/nn.3968). You can also put the file in the working directory. Fit tuning curves on one stretch of the recording, then infer heading on a separate stretch. Compare independent estimates, a hidden Markov model, Kalman filtering and retrospective smoothing.
+- **Part 16** · Run part 0, then skip directly to part 16. With a local clone the extracts are already included. In Colab, select `DOWNLOAD_PRACTICE` in part 0. Compare spikes and local field potentials from one visual experiment, test an eye-state classifier on held-out EEG, align single-cell fluorescence to spikes, and use paired reward pulses to synchronise fibre photometry with behaviour. [Data sources, terms and extraction](assets/recordings.md).
 
 | Part | Experiment |
 |---|---|
@@ -58,4 +61,4 @@ Open the notebook and run all cells from the top. Run `python check_notebooks.py
 
 For an opening discussion, see Randall Munroe's xkcd comics [Extrapolating](https://xkcd.com/605/), [Linear Regression](https://xkcd.com/1725/) and [Curve-Fitting](https://xkcd.com/2048/).
 
-This lecture is freely available for use, modification, and sharing. External comics and articles retain their own rights. [Report an issue](https://github.com/Vincent-B-Faust/From-Vectors-to-Neural-Manifolds/issues).
+This lecture is freely available for use, modification, and sharing. External comics, articles and [datasets](assets/recordings.md) retain their respective rights and terms of use. [Report an issue](https://github.com/Vincent-B-Faust/From-Vectors-to-Neural-Manifolds/issues).

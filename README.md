@@ -36,7 +36,7 @@
 
 | 版本 | 直接阅读，含图和输出 | 在线运行 |
 |---|---|---|
-| 中文详解 · 15 部分 | [打开中文讲义](20260121从向量到神经流形讲义.ipynb) | [在 Colab 运行](https://colab.research.google.com/github/Vincent-B-Faust/From-Vectors-to-Neural-Manifolds/blob/main/20260121%E4%BB%8E%E5%90%91%E9%87%8F%E5%88%B0%E7%A5%9E%E7%BB%8F%E6%B5%81%E5%BD%A2%E8%AE%B2%E4%B9%89.ipynb) |
+| 中文详解 · 16 部分 | [打开中文讲义](20260121从向量到神经流形讲义.ipynb) | [在 Colab 运行](https://colab.research.google.com/github/Vincent-B-Faust/From-Vectors-to-Neural-Manifolds/blob/main/20260121%E4%BB%8E%E5%90%91%E9%87%8F%E5%88%B0%E7%A5%9E%E7%BB%8F%E6%B5%81%E5%BD%A2%E8%AE%B2%E4%B9%89.ipynb) |
 | English · 9 shorter labs | [Read the English notebook](From-Vectors-to-Neural-Manifolds-English.ipynb) | [Run in Colab](https://colab.research.google.com/github/Vincent-B-Faust/From-Vectors-to-Neural-Manifolds/blob/main/From-Vectors-to-Neural-Manifolds-English.ipynb) |
 
 我在第 1 部分写了这样一个函数
@@ -63,6 +63,14 @@ $$
 
 换成真正的记录。我们从同一只小鼠的记录中找出两段，各长 250 毫秒。把 31 个神经元的动作电位加起来，两次都是 33 个。翻回去看录像，两次头朝向却相差了将近 173°。如果给你的是 31 个数，能分清这两次吗？如果只给你一个 33 呢？
 
+## 先不给你看录像呢？
+
+刚才把小鼠的头朝向写在第一列，再去问哪一个神经元跟它有关。第 8 部分我们试着把实验的次序倒过来。先用小鼠睡着时的放电给细胞排位置，再把清醒时喜欢的方向涂上去。
+
+假如一开始拿到的是这张没有颜色的图，你会想到去测头朝向吗？
+
+[Buzsáki 的《The Brain from Inside Out》](https://doi.org/10.1093/oso/9780190905385.001.0001)给了我们一种重新提问的办法。沿着这两种视角往下做，到第 9 部分，跑带每秒走 20 厘米，一个细胞总在第 2 秒发放。你会把它叫作时间细胞，还是说它喜欢 40 厘米？到第 12 部分，电脑能分开的两组放电，接收这些信号的神经元也分得开吗？
+
 ## 目录
 
 | 部分 | 讲到哪里 | 动手试一下 |
@@ -73,14 +81,27 @@ $$
 | 9–10 | 旋转动力学、延迟重构 | 打乱时间顺序，再把图上的点连起来。只保留一个通道能不能把原来的圆画回来？ |
 | 11–12 | 神经编码和群体解码 | 先遮住第 7 号神经元的记录，再把录像关掉，两次各猜什么？ |
 | 13–15 | 隐马尔可夫模型、卡尔曼滤波、平滑与多种记录方式 | 小鼠突然转头了。上一窗的估计还该占多大分量？知道下一窗的放电以后呢？ |
+| 16 | 如果现在给你一份实验数据呢？ | 拿同一组神经元，猜下一张光栅的朝向。为什么光栅还没出现，也能猜对 17 次？ |
 
 ## 怎样动手试一下
 
-GitHub 上保留了图和运行结果。要改数值，打开 Colab 或 Jupyter，从第 0 部分按顺序运行。中文讲义有 21 组交互图。松开滑块重画，点「复原」回到例题。没有交互控件时仍可画出默认图。第 0 至 3 部分的实验不需要下载数据。
+GitHub 上保留了图和运行结果。要改数值，打开 Colab 或 Jupyter，从第 0 部分按顺序运行。中文讲义有 29 组交互图。松开滑块重画，点「复原」回到例题。没有交互控件时仍可画出默认图。第 0 至 3 部分的实验不需要下载数据。
 
 ### 实验数据
 
-默认不联网。仅打开单个 Notebook 时，可在第 0 部分勾选下面两个选项，再从头运行。缺少文件时，相应的整段记录计算会跳过。
+**只做最后一章**　先运行第 0 部分，直接跳到第 16 部分即可。在 Colab 里勾选 `DOWNLOAD_PRACTICE`，读取约 1.8 MB 的数据。在仓库目录里可以离线运行。
+
+| 小节 | 数据 | 一起算的问题 |
+|---|---|---|
+| 16.1 | 小鼠视觉区单元放电 | 发放率升高和分得清两种条纹是同一个问题吗？ |
+| 16.2 | 同一实验的局部场电位 | 把 100 次电压平均以后再算功率，少掉的那部分在哪里？ |
+| 16.3 | 人体枕区脑电和录像 | 闭眼时的中位数高一些，能猜对哪一秒闭着眼吗？ |
+| 16.4 | 同一细胞的钙成像和电生理 | 一个动作电位引起多大的荧光变化？阈值调高，漏掉多少次？ |
+| 16.5 | 伏隔核多巴胺光纤记录 | 两台仪器只在开头对一次表，最后能差多久？开阀和舔舐分得开吗？ |
+
+[数据来源、原始记录编号、许可及重建方法](assets/recordings.md) · [提取代码](extract_recordings.py)
+
+默认不联网。前面章节如需重算实测结果，可在第 0 部分选择相应的下载选项。缺少文件时，相应的计算会跳过。
 
 - **第 4 至 6 部分**　`DOWNLOAD_EEG` 从原站读入 [Roesler（2013），EEG Eye State](https://doi.org/10.24432/C57G7J)。仓库中的 [eeg-eye-o1.csv.gz](assets/eeg-eye-o1.csv.gz) 已按原顺序摘出 O1 脑电和睁闭眼标记两列，保留全部 14,980 行，依 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可提供。克隆仓库后可直接运行。每 128 个点取一窗，最后 4 个点不够一窗，留在原文件里。
 - **第 8 至 15 部分**　`DOWNLOAD_MOUSE` 下载 [Mouse32-140822.nwb](https://osf.io/jb2gd/)（约 36.6 MB）。已有文件可直接放在运行目录。这是 [Peyrache 等（2015）](https://doi.org/10.1038/nn.3968) [公开数据](https://doi.org/10.6080/K0G15XS1)中一只小鼠的一次记录。两个计数向量和第 7 号单元的分组统计已经写进正文，离线也可以算。
@@ -110,4 +131,4 @@ jupyter lab
 
 开场漫画选自 Randall Munroe 的 xkcd，依次为 [外推 #605](https://xkcd.com/605/)、[线性回归 #1725](https://xkcd.com/1725/) 和 [曲线拟合 #2048](https://xkcd.com/2048/)。同一组点可以画出很多条线，哪一次新观察能帮你淘汰一种解释？
 
-本讲义可自由使用、修改和分享。外部漫画及论文的权利归各自权利人所有。欢迎[反馈问题](https://github.com/Vincent-B-Faust/From-Vectors-to-Neural-Manifolds/issues)。
+讲义正文及示例程序可自由使用、修改和分享。漫画、论文及外部数据保留各自的权利和[使用条件](assets/recordings.md)。欢迎[反馈问题](https://github.com/Vincent-B-Faust/From-Vectors-to-Neural-Manifolds/issues)。
