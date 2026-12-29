@@ -2,6 +2,38 @@
 
 **大脑计算的几何原理** · [English guide](README_EN.md)
 
+## 📚 开场白 | Opening Remarks
+
+### 🎓 为什么要学这门课？
+
+![My Hobby: Extrapolating](https://imgs.xkcd.com/comics/extrapolating.png)
+
+*漫画出处：[xkcd #605](https://xkcd.com/605/)*
+
+这门讲义的目标就是让你成为**不过度外推的神经科学家**。我们不仅要用数据拟合曲线，还要理解数据背后的**几何结构**。
+
+### 🤔 不信任线性回归
+
+![Linear Regression - Rextor the Dog Bearer](https://imgs.xkcd.com/comics/linear_regression.png)
+
+*漫画出处：[xkcd #1725](https://xkcd.com/1725/)*
+
+"我不相信线性回归，当从散点图猜测关联方向比寻找新星座还难的时候。"
+
+这正是我们为什么要学**流形假设**——有时候，看似随机的数据实际上隐藏着低维的、有意义的结构。我们的工作是找到这些结构。
+
+### 📊 从数据到流形
+
+![Curve-Fitting Methods](https://imgs.xkcd.com/comics/curve_fitting.png)
+
+*漫画出处：[xkcd #2048](https://xkcd.com/2048/)*
+
+大脑的神经活动就像这些散点图——看起来杂乱无章，但其实隐藏着低维的结构（流形）。我们的任务是学会"看穿"这些数据，找到真正的几何形状。
+
+---
+
+## 讲义入口
+
 假设一只小鼠转了八圈。你能用前六圈的放电记录，预测最后两圈的头朝向吗？这份讲义从三个神经元的向量讲起，最后用 24 个模拟细胞检验这个问题。无需预先学过线性代数。
 
 | 版本 | 直接阅读，含图和输出 | 在线运行 |
@@ -54,8 +86,8 @@ jupyter lab
 2. [网格细胞与环面 · Gardner 等，2022](https://www.nature.com/articles/s41586-021-04268-7)　为什么要区分不同网格模块？
 3. [运动皮层与旋转 · Churchland 等，2012](https://www.nature.com/articles/nature11129)　哪些结论在打乱时间顺序后仍然成立？
 
-## 开场漫画与使用说明
+## 漫画致谢与使用说明
 
-课前可先看 Randall Munroe 的三幅 xkcd 漫画 [外推 #605](https://xkcd.com/605/)、[线性回归 #1725](https://xkcd.com/1725/) 和 [曲线拟合 #2048](https://xkcd.com/2048/)。同一组点可以画出很多条线，哪一次新观察能帮你淘汰一种解释？
+开场漫画选自 Randall Munroe 的 xkcd，依次为 [外推 #605](https://xkcd.com/605/)、[线性回归 #1725](https://xkcd.com/1725/) 和 [曲线拟合 #2048](https://xkcd.com/2048/)。同一组点可以画出很多条线，哪一次新观察能帮你淘汰一种解释？
 
 本讲义可自由使用、修改和分享。外部漫画及论文的权利归各自权利人所有。欢迎[反馈问题](https://github.com/Vincent-B-Faust/From-Vectors-to-Neural-Manifolds/issues)。
