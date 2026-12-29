@@ -16,7 +16,7 @@ Each heat map column covers 250 ms and becomes a dot on the right. Heading suppl
 - **Signal processing** · Run 0 → 3 → 4 → 5 → 9.
 - **Classroom demonstration** · Run 0 → 7 → 8. Change the call to `simulate_hd(amplitude=2)`. Predict what will happen to both the ring and angular error, then rerun parts 7 and 8.
 
-Each part includes a question and a worked answer. The English notebook uses simulations. The Chinese lecture also works through one [public mouse recording](https://osf.io/jb2gd/) from [Peyrache et al. (2015)](https://doi.org/10.1038/nn.3968), from spike counts to tuning curves, sleep correlations and held-out decoding. The figures are saved in the notebook. To recompute them, set `DOWNLOAD_MOUSE = True` in part 0 of the Chinese notebook or place `Mouse32-140822.nwb` in the working directory.
+Each part includes a question and a worked answer. The English notebook retains the nine simulation sections. The 14-part Chinese notebook adds interactive figures and five chapters on hidden Markov models, Kalman filtering, smoothing, neural encoding and population decoding. The Chinese lecture also works through one [public mouse recording](https://osf.io/jb2gd/) from [Peyrache et al. (2015)](https://doi.org/10.1038/nn.3968), from spike counts to tuning curves, sleep correlations and held-out decoding. The figures are saved in the notebook. To recompute them, set `DOWNLOAD_MOUSE = True` in part 0 of the Chinese notebook or place `Mouse32-140822.nwb` in the working directory.
 
 | Part | Experiment |
 |---|---|

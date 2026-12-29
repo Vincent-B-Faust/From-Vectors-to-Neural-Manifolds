@@ -9,3 +9,4 @@ nbclient>=0.9
 nbformat>=5.9
 h5py>=3.10
 threadpoolctl>=3.2
+ipywidgets>=8.1

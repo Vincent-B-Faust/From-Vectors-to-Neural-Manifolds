@@ -1,5 +1,6 @@
 """Run the two teaching notebooks from fresh kernels without rewriting saved outputs."""
 from pathlib import Path
+import os
 
 import nbformat
 from nbclient import NotebookClient
@@ -33,6 +34,9 @@ assert np.array_equal(example_counts.sum(axis=1), [33, 33])
 assert round(vector_angle(*example_counts), 2) == 89.42
 assert round(circular_distance(*example_angles), 2) == 172.76
 assert mouse_ready == mouse_tuned == mouse_projected == mouse_decoded
+assert windows7.sum() == 5036 and np.isclose(rate7[8],757/17.5)
+assert np.allclose(two_state([3,3], .5)[:,0], .5)
+assert np.allclose(scalar_filter([100], 4, 100)[0], [84.,20.,.2])
 if mouse_ready:
     assert mouse_counts.shape == (7835, 31)
     assert (mouse_train.sum(), mouse_test.sum()) == (5036, 2238)
@@ -42,6 +46,25 @@ if mouse_ready:
     assert np.allclose(mouse_values, [88.7, 73.5, 57.0, 21.3, 12.0], atol=.051)
     assert np.isclose(losses[-1], mouse_values[-1])
     assert test_t.sum() == 1915 and np.isclose(online[0], offline[0])
+    assert np.array_equal(n7, [18,19,9]) and not test_t[mouse_ab[0]]
+    assert np.isclose(vector_angle(*ideal_ab),174.19,atol=.006)
+    assert np.isclose(inv_error.mean(),28.48,atol=.006)
+    for prob in (trans, single_hd, filtered_hd, smooth_hd, full_hd, sum_hd):
+        assert (prob >= 0).all() and np.allclose(prob.sum(1),1)
+    assert fresh.sum() == 13 and np.allclose(filtered_hd[fresh],single_hd[fresh])
+    assert np.allclose(smooth_hd[segment_ends],filtered_hd[segment_ends])
+    assert segment_ends[np.searchsorted(test_rows,mouse_ab[0])]
+    assert np.all(np.linalg.eigvalsh(cov_xy) >= -1e-10)
+    # Changing the future must not alter an earlier filtered estimate.
+    stop = 80
+    assert np.allclose(forward_counts(test_spikes[:stop],fresh[:stop]), filtered_hd[:stop])
+    assert np.allclose(filter_xy(np.sqrt(test_spikes[:stop]),fresh[:stop])[0],state_xy[:stop])
+    assert np.allclose([e.mean() for e in (independent_err,forward_err,kf_err,smoothed_err)],
+                       [9.41,9.17,12.02,9.05],atol=.006)
+    assert np.allclose([mean_error(full_hd),mean_error(sum_hd)], [9.72,72.38],atol=.015)
+    assert np.allclose(tuning_hd[0],mouse_counts[mouse_train].mean(0))
+    assert np.allclose(posterior_count(test_spikes,expected_counts,prior_hd),single_hd)
+    assert abs(spike_gain(test_spikes,tuning_hd[2][te_bin],tuning_hd[0][te_bin])-1.1589)<.0002
 """
 
 def check(path):
@@ -49,7 +72,7 @@ def check(path):
     nbformat.validate(notebook)
     ids = {cell.id for cell in notebook.cells}
     assert len(ids) == len(notebook.cells)
-    for part in range(1, 10):
+    for part in range(1, 15 if path.name == NOTEBOOKS[0] else 10):
         assert {f"part-{part}", f"check-{part}"} <= ids
     lessons = {c.id: c.source for c in notebook.cells if c.id.startswith("lab-")}
     extra = MOUSE_CHECKS if path.name == NOTEBOOKS[0] else ""
@@ -64,6 +87,7 @@ def check(path):
 
 
 if __name__ == "__main__":
+    os.environ["NEURAL_STATIC"] = "1"
     zh, en = (check(ROOT / name) for name in NOTEBOOKS)
     shared = zh.keys() & en.keys()
     assert {"ring", "hdplot", "decode", "control", "lag", "swiss"} <= {
