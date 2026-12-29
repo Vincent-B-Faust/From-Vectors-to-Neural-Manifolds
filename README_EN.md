@@ -2,6 +2,8 @@
 
 **Geometric principles of brain computation** · [中文指南](README.md)
 
+[**Read the interactive course**](https://vincent-b-faust.github.io/From-Vectors-to-Neural-Manifolds/?lang=en) · [中文](https://vincent-b-faust.github.io/From-Vectors-to-Neural-Manifolds/) · [Try the phase experiment](https://vincent-b-faust.github.io/From-Vectors-to-Neural-Manifolds/?lang=en#ch3-49)
+
 An animal makes eight full turns. Can you use the first six to predict its heading on the last two? Start with three firing rates and finish with an experiment on 24 simulated neurons. No prior linear algebra is required.
 
 [Read the English notebook](From-Vectors-to-Neural-Manifolds-English.ipynb) · [Run in Colab](https://colab.research.google.com/github/Vincent-B-Faust/From-Vectors-to-Neural-Manifolds/blob/main/From-Vectors-to-Neural-Manifolds-English.ipynb) · [Detailed Chinese lecture](20260121从向量到神经流形讲义.ipynb) · [中文 Colab](https://colab.research.google.com/github/Vincent-B-Faust/From-Vectors-to-Neural-Manifolds/blob/main/20260121%E4%BB%8E%E5%90%91%E9%87%8F%E5%88%B0%E7%A5%9E%E7%BB%8F%E6%B5%81%E5%BD%A2%E8%AE%B2%E4%B9%89.ipynb)

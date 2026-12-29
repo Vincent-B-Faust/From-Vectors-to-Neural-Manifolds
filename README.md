@@ -2,6 +2,8 @@
 
 **大脑计算的几何原理** · [English guide](README_EN.md)
 
+[**打开交互讲义**](https://vincent-b-faust.github.io/From-Vectors-to-Neural-Manifolds/)　·　[English](https://vincent-b-faust.github.io/From-Vectors-to-Neural-Manifolds/?lang=en)　·　[直接试一试，0.4 怎么没有了？](https://vincent-b-faust.github.io/From-Vectors-to-Neural-Manifolds/#ch3-49)
+
 ## 📚 开场白 | Opening Remarks
 
 ### 🎓 为什么要学这门课？
