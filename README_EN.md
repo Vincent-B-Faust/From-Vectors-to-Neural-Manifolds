@@ -16,7 +16,12 @@ Each heat map column covers 250 ms and becomes a dot on the right. Heading suppl
 - **Signal processing** · Run 0 → 3 → 4 → 5 → 9.
 - **Classroom demonstration** · Run 0 → 7 → 8. Change the call to `simulate_hd(amplitude=2)`. Predict what will happen to both the ring and angular error, then rerun parts 7 and 8.
 
-Each part includes a question and a worked answer. The English notebook retains the nine simulation sections. The 14-part Chinese notebook adds interactive figures and five chapters on hidden Markov models, Kalman filtering, smoothing, neural encoding and population decoding. The Chinese lecture also works through one [public mouse recording](https://osf.io/jb2gd/) from [Peyrache et al. (2015)](https://doi.org/10.1038/nn.3968), from spike counts to tuning curves, sleep correlations and held-out decoding. The figures are saved in the notebook. To recompute them, set `DOWNLOAD_MOUSE = True` in part 0 of the Chinese notebook or place `Mouse32-140822.nwb` in the working directory.
+The English notebook follows the nine simulations below. The [Chinese lecture](20260121从向量到神经流形讲义.ipynb) has 15 parts and 21 interactive figures. Why does a cosine coefficient of 0.4 vanish when the recording starts a little later? Change the starting time in part 3. The same question about the position of the origin comes back at the end of the course, when you try to align two neural rings.
+
+The Chinese notebook includes saved results for two public recordings. Downloads are off by default. In part 0, select the relevant options before running the notebook from the top.
+
+- **Parts 4–6** · `DOWNLOAD_EEG` loads [EEG Eye State, Roesler (2013)](https://doi.org/10.24432/C57G7J). The [bundled extract](assets/eeg-eye-o1.csv.gz) keeps the O1 channel and eye-state labels for all 14,980 samples in order, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). A local clone can use it offline.
+- **Parts 8–15** · `DOWNLOAD_MOUSE` retrieves [Mouse32-140822.nwb](https://osf.io/jb2gd/) from the [dataset](https://doi.org/10.6080/K0G15XS1) of [Peyrache et al. (2015)](https://doi.org/10.1038/nn.3968). You can also put the file in the working directory. Fit tuning curves on one stretch of the recording, then infer heading on a separate stretch. Compare independent estimates, a hidden Markov model, Kalman filtering and retrospective smoothing.
 
 | Part | Experiment |
 |---|---|

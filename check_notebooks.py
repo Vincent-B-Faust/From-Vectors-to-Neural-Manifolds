@@ -29,6 +29,21 @@ assert np.isclose(one_sided_amplitude((-1.)**np.arange(100), 100)[1][-1], 1)
 
 # The two measured examples are embedded. The full recording is optional.
 MOUSE_CHECKS = """
+# Starting a quarter of the third harmonic later rotates the coefficients clockwise.
+assert np.allclose(project_wave(0)[:,2], [.4, 0.])
+assert np.allclose(project_wave(np.pi/6)[:,2], [0., -.4])
+assert np.allclose(project_wave(-np.pi/6)[:,2], [0., .4])
+for delay in np.linspace(-2, 2, 13):
+    assert np.allclose(np.linalg.norm(project_wave(delay), axis=0), np.hypot(a_ref, b_ref))
+assert np.allclose(partial_sum(3), partial_sum(4))
+assert np.allclose(partial_sum(5), example_wave(phase_t))
+assert np.allclose(axis_loss(trial_cloud,[45., 135.]),[2., 18.])
+if eeg_ready:
+    assert eye_E.shape == (117,5) and np.allclose(eye_E[0], [10.2,35.91,84.2,80.85,54.53], atol=.006)
+    assert np.array_equal(np.flatnonzero(~eye_keep), [7,81,89,102])
+    assert np.allclose([ev0[0],ev1[0]], [.93763,.66476], atol=1e-5)
+    assert np.allclose(eye_all @ U0.T,eye_X-eye_X.mean(0))
+    assert np.allclose((eye_signal.var(1)*128),sum((row**2).sum(1) for row in eye_haar))
 assert example_counts.shape == (2, 31)
 assert np.array_equal(example_counts.sum(axis=1), [33, 33])
 assert round(vector_angle(*example_counts), 2) == 89.42
@@ -62,6 +77,8 @@ if mouse_ready:
     assert np.allclose([e.mean() for e in (independent_err,forward_err,kf_err,smoothed_err)],
                        [9.41,9.17,12.02,9.05],atol=.006)
     assert np.allclose([mean_error(full_hd),mean_error(sum_hd)], [9.72,72.38],atol=.015)
+    assert np.allclose(no_history,full_hd)
+    assert np.isclose(mean_error(with_history),9.39,atol=.006)
     assert np.allclose(tuning_hd[0],mouse_counts[mouse_train].mean(0))
     assert np.allclose(posterior_count(test_spikes,expected_counts,prior_hd),single_hd)
     assert abs(spike_gain(test_spikes,tuning_hd[2][te_bin],tuning_hd[0][te_bin])-1.1589)<.0002
@@ -72,10 +89,14 @@ def check(path):
     nbformat.validate(notebook)
     ids = {cell.id for cell in notebook.cells}
     assert len(ids) == len(notebook.cells)
-    for part in range(1, 15 if path.name == NOTEBOOKS[0] else 10):
+    for part in range(1, 16 if path.name == NOTEBOOKS[0] else 10):
         assert {f"part-{part}", f"check-{part}"} <= ids
+    assert all(c.metadata.get("id", c.id) == c.id for c in notebook.cells)
     lessons = {c.id: c.source for c in notebook.cells if c.id.startswith("lab-")}
     extra = MOUSE_CHECKS if path.name == NOTEBOOKS[0] else ""
+    if extra:
+        assert (ROOT / "assets" / "eeg-eye-o1.csv.gz").is_file()
+        extra += "\nassert eeg_ready"
     notebook.cells.append(nbformat.v4.new_code_cell(CHECKS + extra))
     NotebookClient(
         notebook, kernel_name="python3", timeout=180, allow_errors=False,
